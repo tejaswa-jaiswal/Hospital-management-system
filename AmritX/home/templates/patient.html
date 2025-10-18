@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border: none;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(102, 166, 255, 0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 166, 255, 0.5);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 4px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.3);
+        }
+
+        .info-label {
+            color: #0097a7;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            color: #006064;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .appointment-card {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+            border-left: 6px solid #0288d1;
+            box-shadow: 0 4px 15px rgba(2, 136, 209, 0.2);
+        }
+
+        .appointment-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 25px rgba(2, 136, 209, 0.3);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .appointment-doctor {
+            font-size: 20px;
+            font-weight: 700;
+            color: #01579b;
+        }
+
+        .appointment-status {
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-scheduled {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-cancelled {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .appointment-details {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            color: #0277bd;
+            font-size: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .appointment-notes {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(2, 136, 209, 0.2);
+            color: #01579b;
+            font-style: italic;
+        }
+
+        .medical-record {
+            background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+            border-left: 6px solid #7cb342;
+            box-shadow: 0 4px 15px rgba(124, 179, 66, 0.2);
+        }
+
+        .medical-record:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 25px rgba(124, 179, 66, 0.3);
+        }
+
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .record-doctor {
+            font-size: 18px;
+            font-weight: 700;
+            color: #558b2f;
+        }
+
+        .record-date {
+            color: #689f38;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .record-section {
+            margin-bottom: 15px;
+        }
+
+        .record-label {
+            color: #558b2f;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .record-content {
+            color: #33691e;
+            font-size: 15px;
+            line-height: 1.6;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #78909c;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 16px;
+            color: #90a4ae;
+        }
+
+        h2 {
+            color: #0277bd;
+            margin-bottom: 25px;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 28px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="welcome-section">
+                <div>
+                    <h1>🏥 AmritX</h1>
+                    <p class="subtitle">Welcome back, {{patient.name}}</p>
+                </div>
+            </div>
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('overview')">📊 Overview</button>
+                <button class="tab-btn" onclick="switchTab('appointments')">📅 My Appointments</button>
+                <button class="tab-btn" onclick="switchTab('records')">📋 Medical Records</button>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <div id="overview" class="content-section active">
+            <div class="card">
+                <h2><span class="section-icon">👤</span> My Information</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">{{patient.age}}</div>
+                        <div class="info-value">35 years</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Gender</div>
+                        <div class="info-value">{{patient.gender}}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">{{patient.phone}}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" style="font-size: 16px;">{{patient.email}}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Assigned Doctor</div>
+                        <div class="info-value" style="font-size: 18px;">{{patient.doctor.name}}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Registered Since</div>
+                        <div class="info-value" style="font-size: 18px;">{{patient.date_registered}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="section-icon">📍</span> Address</h2>
+                <p style="color: #0277bd; font-size: 16px; line-height: 1.6;">123 Main Street, Apartment 4B, Springfield, State 12345</p>
+            </div>
+        </div>
+
+        <!-- Appointments Section -->
+       <div id="appointments" class="content-section">
+    <div class="card">
+        <h2><span class="section-icon">📅</span> My Appointments</h2>
+        <div id="appointmentsList">
+            {% if appointments %}
+                {% for apt in appointments %}
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="appointment-doctor">{{ apt.doctor.name }}</div>
+                            <div class="appointment-status status-{{ apt.status|lower }}">{{ apt.status }}</div>
+                        </div>
+
+                        <div class="appointment-details">
+                            <div class="detail-item">
+                                <span>🩺</span>
+                                <span>{{ apt.doctor.specialization }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>📅</span>
+                                <span>{{ apt.date }}</span>
+                            </div>
+                            {% if apt.time %}
+                            <div class="detail-item">
+                                <span>🕐</span>
+                                <span>{{ apt.time }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if apt.notes %}
+                            <div class="appointment-notes">📝 {{ apt.notes }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <p>No appointments scheduled yet</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+        <!-- Medical Records Section -->
+       <div id="medicalRecords" class="content-section">
+    {% if medical_records %}
+        {% for record in medical_records %}
+            <div class="medical-record">
+                <div class="record-header">
+                    <div class="record-doctor">👨‍⚕️ {{ record.doctor.name }}</div>
+                    <div class="record-date">📅 {{ record.prescribed_date|date:"d M Y" }}</div>
+                </div>
+
+                <div class="record-section">
+                    <div class="record-label">🔍 Diagnosis</div>
+                    <div class="record-content">{{ record.diagnosis }}</div>
+                </div>
+
+                <div class="record-section">
+                    <div class="record-label">💊 Treatment</div>
+                    <div class="record-content">{{ record.treatment }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <p>No medical records found.</p>
+        </div>
+    {% endif %}
+</div>
+
+    </div>
+
+    <script>
+        let appointments = [];
+        let medicalRecords = [];
+
+        // Sample data
+        function loadSampleData() {
+            appointments = [
+                {
+                    id: 1,
+                    doctor: "Dr. Sarah Smith",
+                    specialization: "Cardiologist",
+                    date: "2024-11-20",
+                    time: "10:00 AM",
+                    status: "Scheduled",
+                    notes: "Regular heart checkup - please bring previous test results"
+                },
+                {
+                    id: 2,
+                    doctor: "Dr. Sarah Smith",
+                    specialization: "Cardiologist",
+                    date: "2024-10-15",
+                    time: "2:30 PM",
+                    status: "Completed",
+                    notes: "Follow-up consultation for blood pressure management"
+                },
+                {
+                    id: 3,
+                    doctor: "Dr. Sarah Smith",
+                    specialization: "Cardiologist",
+                    date: "2024-09-05",
+                    time: "11:00 AM",
+                    status: "Completed",
+                    notes: "Initial consultation"
+                }
+            ];
+
+            medicalRecords = [
+                {
+                    id: 1,
+                    doctor: "Dr. Sarah Smith",
+                    diagnosis: "Hypertension (High Blood Pressure) - Stage 1. Patient shows elevated blood pressure readings consistently above 130/80 mmHg. No signs of end-organ damage at present.",
+                    treatment: "Prescribed Lisinopril 10mg once daily. Recommended lifestyle modifications including: reduced sodium intake (< 2000mg/day), regular aerobic exercise (30 min, 5x/week), weight management, and stress reduction techniques. Follow-up in 4 weeks to monitor blood pressure response.",
+                    date: "2024-10-15"
+                },
+                {
+                    id: 2,
+                    doctor: "Dr. Sarah Smith",
+                    diagnosis: "Elevated cholesterol levels. Total cholesterol: 240 mg/dL, LDL: 160 mg/dL, HDL: 45 mg/dL. Borderline risk for cardiovascular disease.",
+                    treatment: "Started on Atorvastatin 20mg at bedtime. Dietary counseling provided - increase fiber intake, reduce saturated fats, incorporate omega-3 fatty acids. Recommended 30 minutes of moderate exercise daily. Repeat lipid panel in 3 months.",
+                    date: "2024-09-05"
+                }
+            ];
+
+            renderAppointments();
+            renderMedicalRecords();
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        
+            </script>
+</body>
+</html>
